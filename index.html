@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f7a4d">
+<style>body{margin:0}</style>
+<title>Học Tiếng Nghệ Tĩnh</title>
+<meta name="claude:search" content="Trò luyện đọc, viết và đố nghĩa tiếng Nghệ Tĩnh trên điện thoại. Thẻ từ, gõ từ địa phương và trắc nghiệm. Learn the Nghe Tinh Vietnamese dialect.">
+<style>
+:root{--bg:#f3f7f2;--fg:#17261c;--card:#fff;--acc:#1f7a4d;--on:#fff;--line:#cbd9ce;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101a14;--fg:#e8f2ea;--card:#1a281f;--acc:#6fd39c;--on:#08140d;--line:#31473a;--bad:#ff8a80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101a14;--fg:#e8f2ea;--card:#1a281f;--acc:#6fd39c;--on:#08140d;--line:#31473a;--bad:#ff8a80}
+body{background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding-block:20px;padding-left:16px;padding-right:16px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:28px}
+button,input{font:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:12px}
+nav,.row{display:flex;gap:8px}nav button,.row button{flex:1}
+.on,.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 16px;text-align:center}
+.word{font-size:36px;font-weight:800;color:var(--acc)}
+#opts{display:flex;flex-direction:column;gap:8px}
+.right{border:3px solid var(--acc)}.wrong{border:3px solid var(--bad)}
+p{margin:6px 0}
+</style>
+<main>
+<h1>Học Tiếng Nghệ Tĩnh</h1>
+<nav><button data-m="doc">Đọc</button><button data-m="viet">Viết</button><button data-m="do">Đố</button></nav>
+<div class="row"><button id="vf" class="on">Giọng nữ</button><button id="vm">Giọng nam</button></div>
+<button id="mix">Trộn thứ tự từ</button>
+<div id="stat"></div>
+<div id="view"></div>
+</main>
+<script>
+const D=`mô|đâu, nào|Mi đi mô rứa?|Mày đi đâu thế?
+tê|kia|Cấy nhà bên tê.|Cái nhà bên kia.
+răng|sao|Răng rứa?|Sao thế?
+rứa|thế, vậy|Làm chi rứa?|Làm gì thế?
+chi|gì|Ăn chi chưa?|Ăn gì chưa?
+ni|này|Bữa ni trời rét.|Hôm nay trời rét.
+nỏ|không, chẳng|Tau nỏ biết.|Tao chẳng biết.
+chộ|thấy|Có chộ chi mô.|Có thấy gì đâu.
+mần|làm|Đi mần về chưa?|Đi làm về chưa?
+nhởi|chơi|Qua nhà tau nhởi.|Qua nhà tao chơi.
+bổ|ngã|Coi chừng bổ!|Coi chừng ngã!
+trốc|đầu|Đau trốc quá.|Đau đầu quá.
+nác|nước|Cho đọi nác.|Cho bát nước.
+đọi|bát|Rửa đọi đi.|Rửa bát đi.
+lả|lửa|Nhóm lả lên.|Nhóm lửa lên.
+cươi|sân|Ra cươi nhởi.|Ra sân chơi.
+rú|núi|Lên rú kiếm củi.|Lên núi kiếm củi.
+ngái|xa|Đường ngái lắm.|Đường xa lắm.
+tru|trâu|Đi chăn tru.|Đi chăn trâu.
+ló|lúa|Ló chín rồi.|Lúa chín rồi.
+gấy|vợ|Gấy tau đi chợ.|Vợ tao đi chợ.
+nhông|chồng|Nhông mô rồi?|Chồng đâu rồi?
+ả|chị|Ả đi mô đó?|Chị đi đâu đó?
+mi|mày|Mi ăn chưa?|Mày ăn chưa?
+tau|tao|Để tau làm.|Để tao làm.
+choa|chúng tao
+bầy choa|bọn tao
+bây|chúng mày
+bọn bây|bọn mày
+hấn|hắn, nó
+eng|anh
+o|cô (em gái bố)
+ôông|ông
+mệ|mẹ, bà
+bọ|bố, cha
+mự|mợ
+mụ|bà
+cố|cụ
+du|dâu
+con du|con dâu
+con gấy|con gái
+ngài|người
+nớ|đó, ấy
+ri|thế này
+chừ|giờ
+bây chừ|bây giờ
+bữa ni|hôm nay
+bữa tê|hôm kia
+khi mô|khi nào
+chừng mô|chừng nào
+bên ni|bên này
+bên tê|bên kia
+đằng nớ|đằng đó
+nơi mô|nơi nào
+ở mô|ở đâu
+đi mô|đi đâu
+về mô|về đâu
+đứa mô|đứa nào
+cấy|cái
+cấy chi|cái gì
+con chi|con gì
+ai rứa|ai thế
+chi lạ|gì lạ
+chi mô|gì đâu
+mô có|đâu có
+mần chi|làm gì
+mần răng|làm sao
+tại răng|tại sao
+ra răng|ra sao
+răng rứa|sao thế
+như ri|như thế này
+như rứa|như thế
+rứa à|thế à
+rứa thì|thế thì
+ngần ni|chừng này
+nỏ can chi|không sao cả
+nỏ biết|không biết
+nỏ có|không có
+khôông|không
+chộ chưa|thấy chưa
+hầy|nhỉ
+trốc cúi|đầu gối
+khu|mông
+cẳng|chân
+chưn|chân
+lại|lưỡi
+mui|môi
+rọt|ruột
+ga|gà
+con me|con bê
+khái|hổ, cọp
+ròi|ruồi
+mọi|muỗi
+troi|giòi
+trùn|giun
+chí|chấy
+cá tràu|cá lóc
+cấu|gạo
+mói|muối
+trù|trầu
+trấy|quả, trái
+bù|bầu
+bù rợ|bí đỏ
+bánh mướt|bánh cuốn
+nhút|mít non muối chua
+chẻo|một loại nước chấm
+đụa|đũa
+đọi đụa|bát đũa
+nác chè|nước chè
+trách|nồi đất
+nôốc|thuyền
+rào|sông
+bàu|ao, đầm lớn
+đàng|đường
+rọng|ruộng
+chủi|chổi
+đèng|đèn
+chạc|dây
+đài|gàu múc nước
+đòn triêng|đòn gánh
+triêng|gánh
+vọt|roi
+chờng|giường, chõng
+tran|bàn thờ
+mấn|váy
+lái|lưới
+côi|trên
+trửa|giữa
+vô|vào
+hun|hôn
+ngó|nhìn
+ẻ|đi ngoài
+đấy|đi tiểu
+chưởi|chửi
+cại|cãi
+đập|đánh
+đập chắc|đánh nhau
+chắc|nhau
+rầy|xấu hổ
+tởn|sợ mà chừa
+gưởi|gửi
+mạn|mượn
+náng|nướng
+nót|nuốt
+đâm|giã
+lặt|nhặt
+lọi|gãy
+cảy|sưng
+ngá|ngứa
+mần cỏ|làm cỏ
+mần ăn|làm ăn
+đi nhởi|đi chơi
+đi rú|đi rừng, đi núi
+su|sâu
+nhớp|bẩn
+lạt|nhạt
+tra|già
+nậy|to, lớn
+nhác|lười
+ú|mập
+hung|dữ, quá
+rọng nương|ruộng vườn
+đau trốc|đau đầu
+bổ sấp|ngã sấp
+bổ ngửa|ngã ngửa
+trốc tru|đầu trâu
+nác mắm|nước mắm
+nác mắt|nước mắt
+lả đèng|lửa đèn
+ló má|lúa mạ
+cấy nôốc|cái thuyền
+đàng ngái|đường xa
+rú rào|núi sông
+tru ga|trâu gà
+ả du|chị dâu
+eng ả|anh chị
+bọ mệ|bố mẹ
+ôông mệ|ông bà
+gấy nhông|vợ chồng
+đi mần|đi làm
+mần rọng|làm ruộng
+nấu nác|nấu nước
+mưa nậy|mưa to
+chi rứa|gì thế
+mần chi rứa|làm gì thế
+đi mô rứa|đi đâu thế
+ăn chi|ăn gì
+nói chi|nói gì
+nỏ đi|không đi
+nỏ ăn|không ăn
+nỏ hiểu|không hiểu
+chộ rồi|thấy rồi
+lên rú|lên núi
+ra rọng|ra đồng
+vô nhà|vào nhà
+côi trốc|trên đầu
+trửa cươi|giữa sân
+chăn tru|chăn trâu
+gặt ló|gặt lúa
+đọi cơm|bát cơm
+đọi nác|bát nước
+nhóm lả|nhóm lửa
+đi nôốc|đi thuyền
+mô rồi|đâu rồi
+chi nữa|gì nữa`.split('\n').map(l=>l.split('|'));
+const $=s=>document.querySelector(s),view=$('#view');
+let mode='doc',i=0,cur,ok=0,all=0;
+const rnd=()=>{let n;do n=D[Math.random()*D.length|0];while(n===cur);return n};
+const norm=s=>s.normalize('NFC').trim().toLowerCase();
+function stat(){$('#stat').textContent=mode==='doc'?`Từ ${i+1}/${D.length}`:`Đúng ${ok}/${all} câu`}
+function say(t){const S=window.speechSynthesis;if(!S)return alertVoice();S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';const v=S.getVoices().find(v=>v.lang.toLowerCase().startsWith('vi'));if(v)u.voice=v;else if(S.getVoices().length)return alertVoice();u.rate=.85;u.pitch=male?.6:1.35;S.speak(u)}
+function alertVoice(){$('#stat').textContent='Máy chưa có giọng đọc tiếng Việt.'}
+let ac,male=false;
+const pick=m=>{male=m;$('#vm').className=m?'on':'';$('#vf').className=m?'':'on';say('Mi đi mô rứa?')};
+$('#vf').onclick=()=>pick(false);$('#vm').onclick=()=>pick(true);
+function ding(good){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(good?660:220,t);if(good)o.frequency.setValueAtTime(990,t+.1);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)}catch(e){}}
+function show(){
+document.querySelectorAll('nav button').forEach(b=>b.className=b.dataset.m===mode?'on':'');
+if(mode==='doc'){const [w,m,e,t]=D[i];
+view.innerHTML=`<div class="card"><div class="word">${w}</div><p>nghĩa là <b>${m}</b></p>${e?`<p>“${e}”</p><p><i>${t}</i></p>`:''}<button id="l">🔊 Nghe</button></div><div class="row" style="margin-top:12px"><button id="p">Trước</button><button id="n" class="go">Tiếp</button></div>`;
+$('#l').onclick=()=>say(e?w+'. '+e:w);$('#p').onclick=()=>{i=(i+D.length-1)%D.length;show()};$('#n').onclick=()=>{i=(i+1)%D.length;show()}}
+else if(mode==='viet'){cur=rnd();let done=false;
+view.innerHTML=`<div class="card"><p>Tiếng Nghệ của từ này là gì?</p><div class="word">${cur[1]}</div></div><form style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><input id="a" autocomplete="off" autocapitalize="off" placeholder="Gõ có dấu"><div id="f" aria-live="polite"></div><button class="go" id="s">Kiểm tra</button></form>`;
+view.querySelector('form').onsubmit=ev=>{ev.preventDefault();if(done)return show();if(!norm($('#a').value))return;done=true;all++;const y=D.some(d=>d[1]===cur[1]&&d[0]===norm($('#a').value));if(y)ok++;ding(y);say(cur[0]);$('#f').textContent=(y?'Đúng rồi! ':'Chưa đúng, đáp án là “'+cur[0]+'”. ')+(cur[2]||'');$('#s').textContent='Câu tiếp';stat()}}
+else{cur=rnd();const o=[cur];while(o.length<4){const n=D[Math.random()*D.length|0];if(!o.some(q=>q[1]===n[1]))o.push(n)}o.sort(()=>Math.random()-.5);
+view.innerHTML=`<div class="card"><div class="word">${cur[0]}</div><p>${cur[2]||''}</p><button id="l">🔊 Nghe</button></div><div id="opts" style="margin-top:12px"></div>`;
+$('#l').onclick=()=>say(cur[0]);let done=false;o.forEach(n=>{const b=document.createElement('button');b.textContent=n[1];b.onclick=()=>{if(done)return;done=true;all++;ding(n===cur);if(n===cur){ok++;b.className='right'}else{b.className='wrong';[...$('#opts').children][o.indexOf(cur)].className='right'}stat();const x=document.createElement('button');x.className='go';x.textContent='Câu tiếp';x.onclick=show;$('#opts').append(x)};$('#opts').append(b)})}
+stat()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;show()});
+$('#mix').onclick=()=>{D.sort(()=>Math.random()-.5);i=0;show()};
+show();
+</script>
+
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</html>
